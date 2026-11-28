@@ -1,7 +1,7 @@
 /* Vista de detalle de producto (/producto/:id). */
 import { obtenerCatalogo } from '../services/catalogo.js';
 import { esc, money, imgSrc } from '../core/formato.js';
-import { nombreCategoria } from '../components/ProductCard.js';
+import { nombreCategoria } from '../components/ProductCard.js?v=2';
 
 export default {
   async render(el, params, ctx) {

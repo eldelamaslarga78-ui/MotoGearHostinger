@@ -1,6 +1,6 @@
 /* Vista de inicio: carrusel, promociones y productos destacados. */
 import { obtenerCatalogo } from '../services/catalogo.js';
-import { tarjetaHTML } from '../components/ProductCard.js';
+import { tarjetaHTML } from '../components/ProductCard.js?v=2';
 
 function carrusel() {
   return `<div class="carrusel">

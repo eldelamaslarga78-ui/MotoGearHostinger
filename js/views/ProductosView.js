@@ -1,6 +1,6 @@
 /* Vista de catálogo: filtros, orden y grilla. */
 import { obtenerCatalogo } from '../services/catalogo.js';
-import { tarjetaHTML } from '../components/ProductCard.js';
+import { tarjetaHTML } from '../components/ProductCard.js?v=2';
 import { esc } from '../core/formato.js';
 
 export default {

@@ -2,12 +2,12 @@
 import { Router } from './core/Router.js';
 import { Store } from './core/Store.js';
 import { toast } from './components/Toast.js';
-import InicioView from './views/InicioView.js';
-import ProductosView from './views/ProductosView.js';
-import ProductoView from './views/ProductoView.js';
-import CarritoView from './views/CarritoView.js';
-import ContactoView from './views/ContactoView.js';
-import SobreView from './views/SobreView.js';
+import InicioView from './views/InicioView.js?v=2';
+import ProductosView from './views/ProductosView.js?v=2';
+import ProductoView from './views/ProductoView.js?v=2';
+import CarritoView from './views/CarritoView.js?v=2';
+import ContactoView from './views/ContactoView.js?v=2';
+import SobreView from './views/SobreView.js?v=2';
 
 const store = new Store();
 

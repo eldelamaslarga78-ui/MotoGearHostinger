@@ -2,7 +2,7 @@
 import { api } from '../services/ApiClient.js';
 import { obtenerCatalogo } from '../services/catalogo.js';
 import { esc, money, imgSrc } from '../core/formato.js';
-import { nombreCategoria } from '../components/ProductCard.js';
+import { nombreCategoria } from '../components/ProductCard.js?v=2';
 import { toast } from '../components/Toast.js';
 
 const descuentoCupon = (c, sub) => (c.tipo === 'fijo' ? Math.min(c.valor, sub) : c.tipo === 'envio_gratis' ? 0 : Math.floor(sub * c.valor / 100));
