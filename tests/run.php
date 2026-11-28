@@ -10,11 +10,17 @@ declare(strict_types=1);
 define('MG_APP', true);
 
 $base = is_dir(__DIR__ . '/../api/src') ? __DIR__ . '/../api' : __DIR__;
-require $base . '/src/Util.php';
 
 // Nueva arquitectura: autoloader PSR-4 (App\ → api/src/).
 require $base . '/src/Core/Autoloader.php';
 (new \App\Core\Autoloader($base . '/src'))->register();
+
+/** Helper de validación (equivale al antiguo req global). */
+function req(bool $ok, string $msg): void {
+    if (!$ok) {
+        throw new \App\Core\UserError($msg);
+    }
+}
 
 $ok = 0;
 $fallos = [];
@@ -28,13 +34,12 @@ function afirma(bool $cond, string $nombre): void {
 function lanza(callable $f): ?string {
     try { $f(); return null; }
     catch (\App\Core\UserError $e) { return $e->getMessage(); }
-    catch (UserError $e) { return $e->getMessage(); }
 }
 
 /* ------------------------------ utilidades ------------------------------ */
-afirma(s('  hola  ', 10) === 'hola', 'util: s() recorta espacios');
-afirma(s('abcdef', 3) === 'abc', 'util: s() respeta el máximo');
-afirma(slug('Cascos Integrales') === 'cascos-integrales', 'util: slug() normaliza');
+afirma(\App\Core\Texto::s('  hola  ', 10) === 'hola', 'util: s() recorta espacios');
+afirma(\App\Core\Texto::s('abcdef', 3) === 'abc', 'util: s() respeta el máximo');
+afirma(\App\Core\Texto::slug('Cascos Integrales') === 'cascos-integrales', 'util: slug() normaliza');
 afirma(req(true, 'x') === null, 'util: req() no lanza si la condición es verdadera');
 afirma(lanza(fn() => req(false, 'msg')) === 'msg', 'util: req() lanza UserError con el mensaje');
 
@@ -98,8 +103,8 @@ afirma(\App\Services\PedidoService::permisoTransicion('entregado', 'cancelado') 
 afirma(\App\Services\PedidoService::permisoTransicion('enviado', 'entregado') === 'pedidos.editar', 'estados: enviado -> entregado');
 
 /* ------------- nueva arquitectura: Core + Servicios (fase 1) ------------ */
-// Stub de auditoría: en pruebas no hay base de datos. En producción `auditar`
-// existe en db.php; aquí la definimos como no-op solo si no está cargada.
+// Stub de auditoría: en pruebas no hay base de datos. En producción el front
+// controller delega en Core\Guard; aquí la definimos como no-op.
 if (!function_exists('auditar')) { function auditar() {} }
 
 final class UsuarioRepoFake implements \App\Repositories\Contracts\UsuarioRepositoryInterface {
@@ -111,6 +116,8 @@ final class UsuarioRepoFake implements \App\Repositories\Contracts\UsuarioReposi
         return null;
     }
     public function porId(int $id): ?array { return $this->usuarios[$id] ?? null; }
+    public function porIdConRol(int $id): ?array { return $this->usuarios[$id] ?? null; }
+    public function permisosDeRol(int $rolId): array { return []; }
     public function guardarTotp(int $id, ?string $secreto, bool $activo): void {
         if (!isset($this->usuarios[$id])) { $this->usuarios[$id] = ['usuario' => 'u' . $id]; }
         $this->usuarios[$id]['totp_secreto'] = $secreto;

@@ -6,10 +6,8 @@ Options -Indexes
 
 RewriteEngine On
 
-# 1. Redirigir URLs .html antiguas a su ruta limpia (301), salvo admin.html
-#    (panel de respaldo) y los archivos reales.
+# 1. Redirigir URLs .html antiguas a su ruta limpia (301).
 RewriteCond %{THE_REQUEST} /([^.]+)\.html [NC]
-RewriteCond %{REQUEST_URI} !^/admin\.html$ [NC]
 RewriteRule ^ %1 [R=301,L]
 
 # 2. Fallback SPA (History API): toda ruta sin archivo/directorio real se sirve

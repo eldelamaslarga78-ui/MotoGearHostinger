@@ -35,7 +35,6 @@ define('MG_APP', true);
 date_default_timezone_set('America/Bogota');
 
 require __DIR__ . '/../api/src/Conexion.php';
-require __DIR__ . '/../api/src/Util.php';
 
 // Nueva arquitectura: autoloader PSR-4 (App\ → api/src/).
 require __DIR__ . '/../api/src/Core/Autoloader.php';

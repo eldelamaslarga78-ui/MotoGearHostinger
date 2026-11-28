@@ -114,7 +114,6 @@ function vistaNoDisponible(ruta, motivo) {
           <strong>${esc(ruta.titulo)}</strong>
           <span>${esc(ruta.desc || '')}</span>
           ${ruta.fase ? `<span class="nota">Planificado para la Fase ${ruta.fase}.</span>` : ''}
-          ${ruta.legado ? '<a class="btn sec mini" href="../admin.html" target="_blank" rel="noopener">Abrir en el panel anterior</a>' : ''}
         </div></div>`;
     },
     desmontar() {},

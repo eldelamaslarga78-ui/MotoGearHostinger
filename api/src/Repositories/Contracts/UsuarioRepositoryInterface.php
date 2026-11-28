@@ -14,6 +14,12 @@ interface UsuarioRepositoryInterface
     /** @return array<string,mixed>|null */
     public function porId(int $id): ?array;
 
+    /** @return array<string,mixed>|null  Fila por id con la columna `rol` ya unida. */
+    public function porIdConRol(int $id): ?array;
+
+    /** @return array<int,string>  Claves de permiso del rol. */
+    public function permisosDeRol(int $rolId): array;
+
     public function guardarTotp(int $id, ?string $secreto, bool $activo): void;
 
     public function tocarUltimoAcceso(int $id): void;
